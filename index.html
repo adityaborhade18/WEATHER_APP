@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter city name" spellcheck="false" class="input-enter">
+            <button ><img src="./images/search (1).png" >
+            </button>
+        </div>
+        <div class="weather">
+            <img src="./images/sun.png"  class="rain-icon">
+            <h1 class="temp">22°c</h1>
+            <h2 class="city">Banglore</h2>
+            <div class="details">
+                <div class="col">
+                    <img src="./images/humidity (1).png" alt="">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="./images/wind.png" alt="" id="wind-image">
+                    <div>
+                        <p class="wind">12km/h</p>
+                        <p>wind</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apikey="f03389d5bc703d4f3b3508f652891783";
+        const apiurl="https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+        const searchbox=document.querySelector(".search input");
+        const searchbtn=document.querySelector(".search button");
+
+        async function checkweather(city){
+            const response = await  fetch(apiurl + city +  `&appid=${apikey}`);
+            var data=await response.json();
+
+            console.log(data);
+
+            document.querySelector('.city').innerHTML=data.name;
+            const finaltemp=document.querySelector('.temp').innerHTML=data.main.temp + "°c";
+            document.querySelector('.humidity').innerHTML=data.main.humidity + "%";
+            document.querySelector('.wind').innerHTML=data.wind.speed + "km/h";
+
+            const image=document.querySelector(".weather img");
+            
+            if(data.weather[0].main=="Clouds"){
+                  image.src="./images/sun.png";
+            }
+            if(data.weather[0].main=="Clear"){
+                  image.src="./images/snow.png";
+            }
+           
+
+        }
+
+        searchbtn.addEventListener("click",()=>{
+            checkweather(searchbox.value);
+        })
+    </script>
+</body>
+</html>
